@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body { font-family: sans-serif; color: #FFFFFF; -webkit-user-select: none; user-select: none; }
+.titlebar { background-color: #961D32Fb; width: 300px; height: 25px; display: none; }
+.content { background-color: #1F7035Fb; width: 295px; height: 160px; display: none; padding-left: 5px; }
+.intro { color: #961D32; }
+hr { margin: 0; height: 0px; border: solid 0.9px #961D32; }
+.checkboxItem { display: inline-flex; align-items: center; column-gap: 4px; line-height: 1; cursor: pointer; font-size: 15px; }
+.checkbox { appearance: none; position: relative; width: 20px; height: 20px; border: 1px solid #676770; cursor: pointer; background-color: #961D32d9; border-radius: 1px; }
+.checkbox:checked { border: 1px solid #676770; background-color: #961D32d9; }
+.checkbox:checked::after { content: ""; position: absolute; top: 3px; left: 2px; width: 12px; height: 6px; border-bottom: 2px solid #1F7035; border-left: 2px solid #1F7035; transform: rotate(-45deg); }
+.inputRange { appearance: none; width: 200px; height: 18px; border: 1px solid #676770; border-radius: 1px; background: #961D32d9; cursor: pointer; }
+.inputRange::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 20px; border: 1px solid #676770; border-radius: 1px; background: #1F7035; box-shadow: none; }
+.scrollable { overflow-y: scroll; scrollbar-width: none; }
+.scrollable::-webkit-scrollbar { display: none; }
+.start-button { background-color: #961D32; color: white; padding: 5px 10px; border: solid 1px #676770; cursor: pointer; font-size: 15px; margin: 10px 0; height: 40px; width: 200px; }
+.farstcontent { background-color: #1F7035Fb; width: 295px; height: 160px; display: block; padding-left: 5px; }
+</style>
+</head>
+<body>
+<div class="farstcontent">
+  <button class="start-button" onclick="startExecution()">click!!</button>
+  <p>Once you play AI or online, click the button in play or on the Home Screen</p>
+</div>
+<div class="titlebar" id="titlebar">
+  <div id="ttt" onclick="openwindow()">&nbsp;Slither.io <span id="realtime"></span></div>
+</div>
+<input type="range" value="0.70" min="0.01" max="1.0" step="0.01" id="zzomsec" class="inputRange" style="display: none; margin-top: 17px; width: 215px;"/>
+<div id="content" class="content scrollable">
+  <div class="intro">MOD BY XENTED</div>
+  <hr>
+  <label class="checkboxItem"><input type="checkbox" id="zoomwhere" class="checkbox" /> Zoom</label>
+</div>
+<script>
+var baseAddress = null;
+var zoom2Locker = null;
+var spaceLocker = null;
+var clockInterval = null;
+
+function updateTime() {
+  var ttt = document.getElementById("ttt");
+  var nowTime = new Date();
+  var nowHour = nowTime.getHours().toString().padStart(2, '0');
+  var nowMin = nowTime.getMinutes().toString().padStart(2, '0');
+  var month = (nowTime.getMonth() + 1).toString().padStart(2, '0');
+  var day = nowTime.getDate().toString().padStart(2, '0');
+  ttt.innerHTML = "&nbsp;Slither.io " + month + "/" + day + "&nbsp" + nowHour + ":" + nowMin;
+}
+
+function openwindow() {
+  var content = document.getElementById('content');
+  var isVisible = content.style.display === 'block';
+  content.style.display = isVisible ? 'none' : 'block';
+  setWindowRect(615, 25, 300, isVisible ? 50 : 215);
+}
+
+if (clockInterval === null) { clockInterval = setInterval(updateTime, 1000); }
+
+function startExecution() {
+  h5gg.clearResults();
+  h5gg.searchNumber('31337', 'F64', '0x000000000', '0x290000000');
+  var results = h5gg.getResults(1, 0);
+  if (results.length > 0) { baseAddress = results[0].address; }
+  var titlebar = document.getElementById('titlebar');
+  var content = document.getElementById('content');
+  titlebar.style.display = baseAddress ? 'block' : 'none';
+  content.style.display = baseAddress ? 'block' : 'none';
+  if (baseAddress) {
+    var spaceAddress = (parseInt(baseAddress, 16) - 0x950).toString(16);
+    spaceLocker = setInterval(function() {
+      h5gg.setValue('0x' + spaceAddress, 4, 'F64');
+    }, 1);
+    document.querySelector('.start-button').style.display = 'none';
+    document.querySelector('.farstcontent').style.display = 'none';
+    setWindowRect(615, 25, 300, 215);
+    setWindowDrag(0, 0, 300, 25);
+  }
+}
+
+document.getElementById('zoomwhere').addEventListener('change', function() {
+  var zzom2 = document.getElementById('zzomsec');
+  zzom2.style.display = this.checked ? 'inline-block' : 'none';
+});
+
+function zoome2() {
+  var slidersec = parseFloat(document.getElementById("zzomsec").value);
+  var zoom = parseInt(baseAddress, 16) - 0x448;
+  if (!isNaN(zoom)) {
+    if (zoom2Locker !== null) { clearInterval(zoom2Locker); zoom2Locker = null; }
+    zoom2Locker = setInterval(function() {
+      h5gg.setValue("0x" + zoom.toString(16), slidersec, 'F64');
+    }, 1);
+  }
+}
+
+function showClock() {
+  var el = document.getElementById("realtime");
+  if (el) {
+    var t = new Date();
+    el.innerHTML = t.getHours().toString().padStart(2,'0') + ":" + t.getMinutes().toString().padStart(2,'0') + ":" + t.getSeconds().toString().padStart(2,'0');
+  }
+}
+setInterval(showClock, 1000);
+
+setWindowRect(615, 25, 300, 215);
+setWindowDrag(0, 0, 300, 25);
+document.getElementById('zzomsec').addEventListener('input', zoome2);
+</script>
+</body>
+</html>
